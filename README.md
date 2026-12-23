@@ -1,10 +1,10 @@
-# Pass the Mouse
+# Claude Code, Codex and Grok write the code. Skydive takes the mouse.
 
-Give your coding agent a pair of hands for one task. It can ask [ChatGPT Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) to try an unfamiliar Mac interface, then check the result itself.
+**Pass the Mouse** lets a coding agent ask [ChatGPT Skydive](https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows) to try one task on your Mac. You approve the handoff. The coding agent checks the result in the target app.
 
-Imagine you just moved the download button. Can someone still find the receipt for invoice 104? Give Skydive the goal without the click path. When the mouse comes back, check which file actually landed.
+**Experimental, macOS only.** Claude Code and Codex passed local installation and preview checks. Grok passed manifest validation only. A live handoff through the packaged plugin still needs testing. [Compatibility and limits](LIMITS.md)
 
-**Experimental, macOS only.** A local confirmation is required for each submission. This is an independent integration with the English Skydive interface. App updates can break it.
+**Does the agent get Skydive’s text reply?** No. The helper watches session activity. If Skydive answers a question on screen, you can read the answer and share it with the calling agent. For a task like downloading a receipt, the agent can check the file itself.
 
 ## Install from a checkout
 
@@ -15,15 +15,13 @@ Run one pair of commands from the repository root.
 **Claude Code** · [Plugin marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)
 
 ```sh
-claude plugin marketplace add "$PWD"
-claude plugin install pass-the-mouse@pass-the-mouse
+claude plugin marketplace add "$PWD" && claude plugin install pass-the-mouse@pass-the-mouse
 ```
 
 **Codex CLI** · [Plugin packaging](https://developers.openai.com/plugins/build/plugins)
 
 ```sh
-codex plugin marketplace add "$PWD"
-codex plugin add pass-the-mouse@pass-the-mouse
+codex plugin marketplace add "$PWD" && codex plugin add pass-the-mouse@pass-the-mouse
 ```
 
 For another [Agent Skills](https://agentskills.io/specification) client with local script access, load the entire [pass folder](plugins/pass-the-mouse/skills/pass), including its script. No MCP server is required. A cloud chat without access to the Mac cannot use this helper.
@@ -66,4 +64,4 @@ The [Swift helper](plugins/pass-the-mouse/skills/pass/scripts/relay.swift) retur
 
 Run `bash tests/check.sh` on macOS with Swift and Python 3. It checks the manifests, request validation, approval sequence and activity detection without sending a task. Live compatibility requires a separate supervised run.
 
-[MIT license](LICENSE)
+[Contributing](CONTRIBUTING.md) · [Report a security issue](SECURITY.md) · [MIT license](LICENSE)
