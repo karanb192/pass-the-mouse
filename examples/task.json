@@ -1,0 +1,7 @@
+{
+  "target": "Invoice Desk, the local demo tab",
+  "state": "The sample invoice list is open.",
+  "goal": "Download the receipt for invoice 104.",
+  "limits": "Use only this tab and the sample invoices.",
+  "stop": "Stop after one download or at any unexpected prompt."
+}
