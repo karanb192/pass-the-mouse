@@ -138,6 +138,7 @@ struct Desktop {
             if state == .working || state == .voice { throw Failure.busy }
             if state == .typing, app.isActive, let f = field() {
                 guard attr(f, "AXValue") as? String == "" else { throw Failure.draftPresent }
+                _ = AXUIElementSetAttributeValue(f, "AXFocused" as CFString, kCFBooleanTrue)
                 return f
             }
         }
@@ -228,6 +229,15 @@ func waitForIdle(_ desktop: Desktop) throws {
     }
 }
 
+func handoff(_ brief: String, check: () throws -> Void, consent: (String) throws -> Void,
+             submit: (String) throws -> Void, observe: () throws -> Void) throws {
+    try check()
+    try consent(brief)
+    try check()
+    try submit(brief)
+    try observe()
+}
+
 func main() throws {
     guard CommandLine.arguments.count == 2 else { throw Failure.usage }
     let command = CommandLine.arguments[1]
@@ -249,10 +259,9 @@ func main() throws {
     let fd = try acquireLock()
     defer { close(fd) }
     let desktop = try Desktop()
-    try desktop.checkIdle()
-    try approve(brief)
-    try desktop.submit(brief)
-    try waitForIdle(desktop)
+    try handoff(brief, check: desktop.checkIdle, consent: approve, submit: desktop.submit) {
+        try waitForIdle(desktop)
+    }
     finish("idle_after_activity", 0, ["next": "Verify the target app independently."])
 }
 
@@ -265,4 +274,3 @@ do {
     finish("localError", 1)
 }
 #endif
-

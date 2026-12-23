@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Desk</title>
+<style>
+:root {color-scheme:light dark;--paper:light-dark(#fff,#1b232d);--line:light-dark(#dce3e9,#3d4c60);--accent:light-dark(#075c52,#8ce7d3)}
+body {margin:clamp(1rem,10vw,7rem) auto;padding:0 1rem;max-width:38rem;font:17px/1.5 system-ui;background:light-dark(#f3f6f7,#121820)}
+h1 {font-size:2.35rem;letter-spacing:-.04em;margin:.15em 0}
+small,button {font-weight:650;color:var(--accent)}
+section {margin:2rem 0;border-radius:1rem;border:1px solid var(--line);background:var(--paper)}
+details+details {border-top:1px solid var(--line)}
+summary {padding:1.2rem;cursor:pointer;font-variant-numeric:tabular-nums}
+span {float:right}
+button {margin:0 1.2rem 1.2rem;background:transparent;border:1px solid;border-radius:.5rem;font-size:1rem;padding:.6rem 1rem;cursor:pointer}
+</style>
+<main>
+<small>LOCAL DEMO / SAMPLE DATA</small>
+<h1>Invoice Desk</h1>
+<p>Choose a paid invoice to see its details.</p>
+<section aria-label="Invoices"></section>
+<p role="status">Receipts download as text files.</p>
+</main>
+<script>
+const run = crypto.randomUUID().slice(0,8);
+for (const [id, amount] of [[106, 72], [104, 42], [101, 93]]) {
+  const details = document.createElement("details");
+  details.innerHTML = `<summary>Invoice ${id} <span>$${amount}.00</span></summary><button>Download receipt</button>`;
+  details.querySelector("button").onclick = () => {
+    const a = document.createElement("a");
+    a.download = `receipt-${id}-${run}.txt`;
+    a.href = URL.createObjectURL(new Blob([`Invoice ${id}\nPaid USD ${amount}.00\nDemo ${run}\n`],{type:"text/plain"}));
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    document.querySelector("[role=status]").textContent = `Requested ${a.download}`;
+  };
+  document.querySelector("section").append(details);
+}
+</script>
+</html>
