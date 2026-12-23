@@ -1,0 +1,14 @@
+{
+  "name": "pass-the-mouse",
+  "owner": {
+    "name": "Karan Bansal"
+  },
+  "description": "Let a coding agent hand one visual task to ChatGPT Skydive on Mac, then check the result.",
+  "plugins": [
+    {
+      "name": "pass-the-mouse",
+      "source": "./plugins/pass-the-mouse",
+      "description": "Let a coding agent hand one visual task to ChatGPT Skydive on Mac, then check the result."
+    }
+  ]
+}

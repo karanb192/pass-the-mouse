@@ -1,0 +1,17 @@
+{
+  "name": "pass-the-mouse",
+  "plugins": [
+    {
+      "name": "pass-the-mouse",
+      "source": {
+        "source": "local",
+        "path": "./plugins/pass-the-mouse"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
